@@ -106,6 +106,13 @@ const cap=document.getElementById("cap"), dots=document.getElementById("dots");
 BEATS.forEach((b2,i)=>{const d=document.createElement("div");d.className="dot";d.title="Scene "+(i+1);d.onclick=()=>gotoBeat(i);dots.appendChild(d);});
 let snd=new Audio(), startT=0, beat=-1, paused=false, pausedAt=0;
 const pauseBtn=document.getElementById("pauseB");
+/* motion beats: flat video overlays on beats 3-4 (accepted i2v clips, muted; narration stays 3D-audio track) */
+const VB={2:"beat3_drape.mp4?v=1",3:"beat4_probe.mp4?v=1"};
+const vid=document.createElement("video");
+vid.muted=true; vid.loop=true; vid.playsInline=true; vid.setAttribute("webkit-playsinline",""); vid.preload="auto";
+vid.style.cssText="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:1";
+document.body.appendChild(vid);
+cap.style.zIndex=2;
 const accOf=(i)=>BEATS.slice(0,i).reduce((a2,b2)=>a2+b2.secs,0);
 function gotoBeat(i){
   i=Math.max(0,Math.min(BEATS.length-1,i));
@@ -120,7 +127,7 @@ document.getElementById("prevB").addEventListener("click",()=>{
 });
 document.getElementById("nextB").addEventListener("click",()=>gotoBeat(beat+1));
 pauseBtn.addEventListener("click",function(){
-  if(!paused){paused=true;pausedAt=performance.now();try{snd.pause()}catch(e){}this.textContent="\u25B6";}
+  if(!paused){paused=true;pausedAt=performance.now();try{snd.pause()}catch(e){}try{vid.pause()}catch(e){}this.textContent="\u25B6";}
   else{startT+=performance.now()-pausedAt;paused=false;this.textContent="\u275A\u275A";
        if(BEATS[beat]&&BEATS[beat].aud)snd.play().catch(()=>{});}
 });
@@ -137,6 +144,22 @@ const loop = () => {
     for(let i=0;i<BEATS.length;i++){ if(t<acc+BEATS[i].secs){idx=i;break;} acc+=BEATS[i].secs; idx=i; }
     if(idx!==beat) setBeat(idx);
     const bt=t-acc;
+    /* motion-beat overlay: play on beats in VB, fade in/out like the plates */
+    {
+      const want=VB[idx]||null, prev=VB[idx-1]||null;
+      const sm=(x)=>x*x*(3-2*x);
+      let vo=0;
+      if(want){
+        if(vid.dataset.src!==want){vid.dataset.src=want;vid.src=want;vid.currentTime=0;vid.play().catch(()=>{});}
+        vo=sm(Math.min(1,bt/1.0));
+        if(paused){vid.pause();}else if(vid.paused&&vo>0){vid.play().catch(()=>{});}
+      } else if(prev && bt<1.0){
+        vo=Math.max(0,1-sm(bt/1.0));
+        if(vid.paused && vo>0 && !paused) vid.play().catch(()=>{});
+      } else if(!vid.paused){ vid.pause(); }
+      if(vid.style.opacity!==vo.toFixed(2)) vid.style.opacity=vo.toFixed(2);
+      window.__vid={beat:idx,src:vid.dataset.src||null,op:+vid.style.opacity,paused:vid.paused};
+    }
     camera.position.set(0,0,0);
     camera.lookAt(0,0,-3.05);
     let oi=idx; while(oi>0 && !clouds[oi]) oi--;   // hold last ready plate while a slow plate streams in
