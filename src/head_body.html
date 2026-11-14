@@ -1,0 +1,296 @@
+</head>
+<body>
+
+<div class="bar">
+  <div class="inner">
+    <div class="brand" data-i18n="k65">Thyroid FNAC · Patient Guide</div>
+    <div class="ctrls">
+      <label class="langpick"><select id="langPick" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="ta">தமிழ்</option>
+        <option value="zh">中文</option>
+        <option value="yue">粤语</option>
+        <option value="nan">闽南语</option>
+      </select></label>
+      <button class="ctrl" id="btnSize" aria-pressed="false" data-i18n="k01">Larger text</button>
+      <button class="ctrl" id="btnContrast" aria-pressed="false" data-i18n="k02">High contrast</button>
+      <button class="ctrl" id="btnPrint" data-i18n="k03">Print</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker" data-i18n="k66">Fine Needle Aspiration Cytology</div>
+    <h1 data-i18n="k82">You've been told you need a thyroid FNAC. Here's what that means.</h1>
+    <p class="lede" data-i18n="k04">A fine needle aspiration takes a few cells from a lump in your
+    thyroid, so a pathologist can look at them under a microscope and work out what
+    the lump is. This page explains what it is, what happens on the day, what you'll
+    feel, and what comes after.</p>
+
+  <p data-i18n="k15">Watch the whole test from the patient's chair. Press Start, then step
+    through each moment with the arrows.</p>
+
+    <div id="povMount" style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #d7dee6;background:#eef3f7">
+      <img src="images/scene_room.jpg" alt="The ultrasound procedure room"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <button id="povGo" type="button"
+        style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 17px/1 system-ui;color:#fff;background:#16607f;border:0;border-radius:999px;padding:15px 28px;cursor:pointer">&#9654; Start the walk-through</button>
+    </div>
+    <script>
+    document.getElementById('povGo').addEventListener('click', function(){
+      var m = document.getElementById('povMount');
+      m.innerHTML = '';
+      var rm = function(){ m.style.aspectRatio = matchMedia('(max-width:520px)').matches ? '5/4' : '16/9'; };
+      rm(); addEventListener('resize', rm);
+      var f = document.createElement('iframe');
+      f.src = 'bakeoff/pov5/pov_v5.html?v=16';
+      f.allow = 'autoplay';
+      f.title = 'See it from your chair: a first-person walk-through of the FNAC';
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      m.appendChild(f);
+    });
+    </script>
+
+    
+    <div class="facts">
+      <div class="fact"><div class="k" data-i18n="k67">Usually takes</div><div class="v" data-i18n="k38">Approximately 30 minutes</div></div>
+      <div class="fact"><div class="k" data-i18n="k68">Anaesthetic</div><div class="v" data-i18n="k39">Local anaesthetic (routine)</div></div>
+      <div class="fact"><div class="k" data-i18n="k69">Needle size</div><div class="v" data-i18n="k40">
+      Fine, the same type of needle used for blood tests
+    </div></div>
+      <div class="fact"><div class="k" data-i18n="k70">Results</div><div class="v" data-i18n="k41">About 2 weeks</div></div>
+    </div>
+
+    
+
+    <details class="shortcut">
+      <summary data-i18n="k05">In a hurry? The whole thing in five lines</summary>
+      <ul>
+        <li data-i18n="k06">A lump in your thyroid needs checking, and a scan alone can't say what it is.</li>
+        <li data-i18n="k07">A very fine needle takes a few cells from the lump, guided by ultrasound.</li>
+        <li data-i18n="k08">You lie back with your neck gently extended. It usually takes approximately 30 minutes.</li>
+        <li data-i18n="k09">The needle goes in and out a few times. Most people find it quicker and
+        less uncomfortable than they expected.</li>
+        <li data-i18n="k10">You go home the same day. Results usually take about 2 weeks, and you
+        should come back for the follow-up appointment.</li>
+      </ul>
+    </details>
+  </div>
+
+  <section>
+    <h2 data-i18n="k83"><span class="num">1</span> What a thyroid nodule actually is</h2>
+    <p data-i18n="k11">A thyroid nodule is an <strong>abnormal growth of thyroid cells into a lump</strong>
+    inside your thyroid. The thyroid is a gland at the front of your neck, below your
+    voice box, that makes hormones controlling how your body uses energy.</p>
+    <p data-i18n="k12"><strong>Most thyroid nodules are benign</strong>, which means non-cancerous.
+    But some can be cancerous, and no one can tell just by looking at your neck.
+    That is why your doctor has asked for this test.</p>
+    <div class="note" data-i18n="k42">
+      Thyroid nodules are common, and most are benign. Most people with a lump only need regular check-ups. A smaller number need more tests or treatment, and this test is how your doctor works out which group you're in.
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k84"><span class="num">2</span> Why you need this test</h2>
+    <p data-i18n="k13">The purpose of the FNAC is <strong>to find out the nature of the nodule and to
+    try to rule out the possibility of cancer</strong> in your thyroid gland.</p>
+    <p data-i18n="k14">FNAC is the standard first test for this. It gives your doctor real
+    information, enough to decide whether you need treatment, further tests, or
+    simply to be monitored.</p>
+  </section>
+
+  <section>
+    <h2 data-i18n="k85"><span class="num">3</span> The procedure, step by step</h2>
+    <p>The walk-through at the top of this page shows the whole test from the patient's chair, in order.</p>
+
+    <div hidden>
+    <div class="stage">
+      <canvas id="gl" role="img"
+        aria-label="3D animation of the thyroid and the FNAC needle. A text description of every step is given underneath this animation."
+        tabindex="0"></canvas>
+      <div class="scene-labels" id="sceneLabels" aria-hidden="true"></div>
+    </div>
+
+    <!-- Everything that used to float over the 3D now sits below it. The step bubble was absolutely
+         positioned across the bottom of the stage and covered the part of the neck the needle moves
+         through, so the passes were hidden behind the text. Only the anatomy callouts stay in the
+         picture, because they point at structures. -->
+    <div class="stage-bar">
+      <div class="step-label" id="stepLabel" aria-live="polite"><b>Step 1 of 9.</b> Your neck and your thyroid.</div>
+      <button class="play" id="btnPlay" data-i18n="k16">▶ Play all</button>
+    </div>
+    <div class="stage-meta">
+      <div class="badge" data-i18n="k71">Drag to rotate · pinch or scroll to zoom</div>
+      <div class="legend" aria-hidden="true">
+        <div data-i18n="k81"><i style="background:#e07f8f"></i>Thyroid gland</div>
+        <div data-i18n="k43"><i style="background:#d97e22"></i>Nodule</div>
+        <div data-i18n="k44"><i style="background:#dfe3e8"></i>Trachea (windpipe)</div>
+        <div data-i18n="k45"><i style="background:#c3ccd6"></i>Needle</div>
+        <div data-i18n="k46"><i style="background:#3d4553"></i>Ultrasound probe</div>
+      </div>
+    </div>
+
+  <div class="stepnav" id="stepnav" role="group" aria-label="Step navigation">
+    <button class="navbtn" id="btnPrev" type="button" data-i18n="k17">◀ Back</button>
+    <span class="stepcount" id="stepCount" aria-live="polite" data-i18n="k18">1 / 9</span>
+    <button class="navbtn" id="btnNext" type="button" data-i18n="k19">Next ▶</button>
+    <button class="navbtn" id="btnSound" type="button" aria-pressed="false" data-i18n="k20">🔊 Sound on</button>
+    <a class="navbtn" id="btnPov" href="bakeoff/pov5/pov_v5.html" style="text-decoration:none">👀 Your eyes</a>
+  </div>
+
+    <div class="steps" id="steps" role="tablist" aria-label="Procedure steps"></div>
+
+    <div class="note" id="stepNote" role="status"></div>
+
+    <div class="sr" id="srText" aria-live="polite"></div>
+    </div><!-- /hidden legacy bust player -->
+  </section>
+
+  <section>
+    <h2 data-i18n="k86"><span class="num">4</span> What you'll feel</h2>
+    <figure class="scene"><img src="images/scene_feel.jpg" alt="Calm patient seated in a clinic chair, hands resting on lap" loading="lazy"><figcaption>Most people describe it as pressure rather than pain, and each pass lasts only a few seconds.</figcaption></figure>
+    <p data-i18n="k21">This is what people ask about most. Here's what to expect:</p>
+    <ul>
+      <li data-i18n="k22"><strong>Pressure on your neck</strong> from the ultrasound probe resting there.</li>
+      <li data-i18n="k23"><strong>A slight pin prick</strong> from the needle. It is the same type
+      of needle used for a routine blood test.</li>
+      <li data-i18n="k24"><strong>Pressure and a moving feeling each time a sample is taken.</strong>
+      The doctor usually takes a few small samples, a few seconds
+      each, with short rests in between. This is normal and expected.</li>
+      <li data-i18n="k25">You may feel very little. Most people describe it as
+      <strong>quick, and less uncomfortable than they expected</strong>.</li>
+    </ul>
+    <p data-i18n="k26">Try to <strong>stay still</strong> while the needle is in: no coughing,
+    talking or swallowing, because your neck moves when you do. If you need to swallow,
+    just signal; the doctor will wait. Each pass lasts only a few seconds.
+    <strong>This is not a test of perfect stillness.</strong></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="k87"><span class="num">5</span> How it's done</h2>
+    <div class="card">
+      <p data-i18n="k27">A fine needle goes into the lump and takes out a few cells: <strong>usually
+      a few quick samples</strong>, which are sent to the
+      laboratory for examination.</p>
+      <p data-i18n="k28">It is carried out <strong>under ultrasound guidance</strong> so the needle is
+      placed accurately using the same scanning that found the nodule.</p>
+      <p data-i18n="k29">The doctor will offer an <strong>injection to numb the skin</strong> where
+      the needle goes in. It is your choice, and most people say yes: without it you feel more of
+      a pinch.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k88"><span class="num">6</span> Before the procedure</h2>
+    <figure class="scene"><img src="images/scene_before.jpg" alt="Bright outpatient clinic corridor with clear signage and daylight" loading="lazy"><figcaption>You'll be asked to check in at the outpatient clinic 15 minutes early.</figcaption></figure>
+    <p data-i18n="k30">Usually <strong>no preparation is needed</strong>.</p>
+    <p data-i18n="k31">
+      Tell your doctor if you are on any blood thinners or antiplatelets. These are medicines such as warfarin, rivaroxaban, aspirin or clopidogrel. Tell them before the procedure, and do not stop any of these on your own. Your doctor will say whether any should be paused, and when to restart them.
+    </p>
+    <div class="check"><div class="box" aria-hidden="true"></div><div data-i18n="k47">Tell your doctor
+    about any blood thinners or antiplatelet medicines you take.</div></div>
+    <div class="check"><div class="box" aria-hidden="true"></div><div data-i18n="k48">You do not
+    normally need to stop eating or drinking beforehand.</div></div>
+    <div class="check"><div class="box" aria-hidden="true"></div><div data-i18n="k49">Wear something
+    comfortable that lets your neck be reached easily.</div></div>
+    <div class="check"><div class="box" aria-hidden="true"></div><div data-i18n="k50">Write down your
+    questions. Nothing is too small to ask.</div></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k89"><span class="num">7</span> Risks and complications</h2>
+    <p data-i18n="k32">
+      FNAC is generally safe. Minor effects such as slight pain, bruising or swelling are common but usually settle quickly; serious complications are rare. These are the risks your doctor wants you to know about:
+    </p>
+    <div class="riskgrid">
+      <div class="risk"><div class="h" data-i18n="k72">Bruising, bleeding, swelling or pain</div>
+        <div class="d" data-i18n="k51">Where the needle went in.</div>
+        <span class="sev common" data-i18n="k33">Can happen</span></div>
+      <div class="risk"><div class="h" data-i18n="k73">A non-diagnostic result</div>
+        <div class="d" data-i18n="k52">Sometimes (in about 1 in 5 tests) the needle picks up too
+        few cells for the pathologist to give a clear answer. It does not mean anything is wrong
+        with you or with your lump.</div>
+        <span class="sev common" data-i18n="k34">About 1 in 5 tests</span></div>
+      <div class="risk"><div class="h" data-i18n="k74">Significant swelling or breathing problems</div>
+        <div class="d" data-i18n="k53">Caused by bleeding under the skin. This is exceptionally rare,
+        but if it happens you must get help straight away. What to watch for is listed under
+        "After the procedure".</div>
+        <span class="sev vrare" data-i18n="k35">Exceptionally rare</span></div>
+    </div>
+
+    <div class="sheet-note" style="margin-top:20px" data-i18n="k54">
+      Why can a test not give an answer? A needle this fine samples only a few cells, and
+      sometimes they are not the ones the pathologist needs. Nothing has gone wrong and
+      nothing about your nodule has changed. The usual next step is simply to repeat the
+      test, and your doctor will go through it with you.
+    </div>
+
+    <div class="sheet-note" data-i18n="k55">
+      This list covers the main risks, not every possible one. If anything here worries
+      you, bring it up with your doctor before the test.
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k90"><span class="num">8</span> After the procedure</h2>
+    <figure class="scene"><img src="images/scene_after.jpg" alt="Comfortable recovery area with armchair, blanket and water" loading="lazy"><figcaption>Fifteen minutes in the recovery area, then you're free to go.</figcaption></figure>
+    <div class="tl">
+      <div class="item good"><div class="when" data-i18n="k76">Straight away</div>
+        <div class="what" data-i18n="k58">
+      You can go back to your usual day, including eating and drinking. Just keep it easy,
+      nothing that strains your neck.
+    </div></div>
+      <div class="item good"><div class="when" data-i18n="k75">First 1–2 hours</div>
+        <div class="what" data-i18n="k57">Keep the small dressing over the spot on for the
+        first 1 to 2 hours. After that you can take it off and wash the area gently.</div></div>
+      <div class="item good"><div class="when" data-i18n="k77">For about 24 hours</div>
+        <div class="what" data-i18n="k59">Avoid strenuous activity such as heavy lifting or contact sports.</div></div>
+      <div class="item good"><div class="when" data-i18n="k78">If you need it</div>
+        <div class="what" data-i18n="k60">If the spot is sore or bruised, plain painkillers such as
+        Panadol are usually enough.</div></div>
+      <div class="item warn"><div class="when" data-i18n="k79">Seek immediate medical attention if</div>
+        <div class="what" data-i18n="k61">You have a sudden increase in pain or swelling, continued
+        bleeding, or difficulty breathing. Do not wait until morning: call 995 or go to the
+        nearest emergency department.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k91"><span class="num">9</span> Getting your results</h2>
+    <figure class="scene"><img src="images/scene_results.jpg" alt="Doctor talking calmly with a patient across a desk" loading="lazy"><figcaption>Your results come back over a follow-up conversation, not a text message.</figcaption></figure>
+    <p data-i18n="k36">The results <strong>usually take about 2 weeks to process</strong>. Your
+    primary doctor will arrange to tell you the results.</p>
+    <div class="note" data-i18n="k62"><strong>It is important to attend the follow-up appointment</strong>
+    so the results can be discussed properly with you. Waiting can feel long.
+    The wait itself does not mean anything has gone wrong.</div>
+  </section>
+
+  <section>
+    <h2 data-i18n="k92"><span class="num">10</span> What if you'd rather not have it?</h2>
+    <div class="sheet-note" data-i18n="k63">
+      You can choose not to have this test, and it is fine to say so. Just know that without it
+      your doctor has no way of telling what the nodule is or ruling out cancer. There are
+      other ways to manage the nodule, such as watching it with regular ultrasound scans, or
+      removing it with a small operation so all of it can be examined in the lab. Your
+      referring doctor can walk you through these.
+    </div>
+    <div class="sheet-note" data-i18n="k64">
+      The trade-off is time. If the nodule does turn out to be cancer, finding it out later
+      means treatment starts later.
+    </div>
+  </section>
+
+  <div class="note">
+    <p data-i18n="k37"><strong>If anything here is unclear or worrying, ask your doctor.</strong>
+    Bring this page with you. It is easier to talk it through together.</p>
+  </div>
+
+  <footer class="foot">
+    <p data-i18n="k101">This guide is to help you prepare for your appointment. It does not replace the advice of your doctor. Your clinic may do small things a little differently; follow what your own care team tells you.</p>
+    <p class="foot-ver">Patient guide · v2026.11</p>
+  </footer>
+</div>
+

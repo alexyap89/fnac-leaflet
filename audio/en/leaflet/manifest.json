@@ -1,0 +1,112 @@
+{
+ "engine": "say",
+ "voice": "macOS say Daniel at 100 wpm",
+ "files": [
+  "audio/en/leaflet/step01.mp3",
+  "audio/en/leaflet/step02.mp3",
+  "audio/en/leaflet/step03.mp3",
+  "audio/en/leaflet/step04.mp3",
+  "audio/en/leaflet/step05.mp3",
+  "audio/en/leaflet/step06.mp3",
+  "audio/en/leaflet/step07.mp3",
+  "audio/en/leaflet/step08.mp3",
+  "audio/en/leaflet/step09.mp3"
+ ],
+ "steps": {
+  "step01": {
+   "step": 1,
+   "title": "Your neck and your thyroid",
+   "characters": 216,
+   "words": 42,
+   "duration_s": 17.08,
+   "bytes": 102887,
+   "wpm": 147.5,
+   "engine": "say"
+  },
+  "step02": {
+   "step": 2,
+   "title": "Finding the lump",
+   "characters": 186,
+   "words": 37,
+   "duration_s": 14.73,
+   "bytes": 88938,
+   "wpm": 150.7,
+   "engine": "say"
+  },
+  "step03": {
+   "step": 3,
+   "title": "Preparing the skin",
+   "characters": 162,
+   "words": 32,
+   "duration_s": 12.63,
+   "bytes": 76242,
+   "wpm": 152.0,
+   "engine": "say"
+  },
+  "step04": {
+   "step": 4,
+   "title": "Holding the ultrasound probe",
+   "characters": 205,
+   "words": 37,
+   "duration_s": 15.9,
+   "bytes": 95834,
+   "wpm": 139.6,
+   "engine": "say"
+  },
+  "step05": {
+   "step": 5,
+   "title": "Lining up the needle",
+   "characters": 157,
+   "words": 31,
+   "duration_s": 11.28,
+   "bytes": 68092,
+   "wpm": 164.9,
+   "engine": "say"
+  },
+  "step06": {
+   "step": 6,
+   "title": "The needle goes in",
+   "characters": 228,
+   "words": 44,
+   "duration_s": 17.59,
+   "bytes": 106022,
+   "wpm": 150.1,
+   "engine": "say"
+  },
+  "step07": {
+   "step": 7,
+   "title": "Collecting the cells",
+   "characters": 240,
+   "words": 43,
+   "duration_s": 17.88,
+   "bytes": 107746,
+   "wpm": 144.3,
+   "engine": "say"
+  },
+  "step08": {
+   "step": 8,
+   "title": "The needle comes out",
+   "characters": 181,
+   "words": 33,
+   "duration_s": 13.84,
+   "bytes": 83452,
+   "wpm": 143.1,
+   "engine": "say"
+  },
+  "step09": {
+   "step": 9,
+   "title": "Afterwards, and your results",
+   "characters": 308,
+   "words": 55,
+   "duration_s": 25.38,
+   "bytes": 152729,
+   "wpm": 130.0,
+   "engine": "say"
+  }
+ },
+ "total": {
+  "duration_s": 146.31,
+  "bytes": 881942,
+  "steps": 9
+ }
+}
