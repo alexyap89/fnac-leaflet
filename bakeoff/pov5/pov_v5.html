@@ -49,7 +49,7 @@ const BEATS = [{"src": "n_room.bin", "aud": "pov01.wav", "scr": false, "caption"
 const LANG=(new URLSearchParams(location.search).get('lang')||'en').toLowerCase();
 if(LANG!=='en'){
   window.__langReady=false;
-  fetch("i18n/"+LANG+".json?v=1").then(r=>r.ok?r.json():null).then(j=>{
+  fetch("i18n/"+LANG+".json?v=2").then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!j.beats) return;
     if(j.notice){ const an=document.getElementById('ainote'); if(an) an.textContent=j.notice; }
     if(j.ui){
