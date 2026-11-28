@@ -51,7 +51,7 @@ const BEATS = [{"src": "n_room.bin", "aud": "pov01.wav", "scr": false, "caption"
 const LANG=(new URLSearchParams(location.search).get('lang')||'en').toLowerCase();
 if(LANG!=='en'){
   window.__langReady=false;
-  fetch("i18n/"+LANG+".json?v=3").then(r=>r.ok?r.json():null).then(j=>{
+  fetch("i18n/"+LANG+".json?v=4").then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!j.beats) return;
     if(j.notice){ const an=document.getElementById('ainote'); if(an) an.textContent=j.notice; }
     if(j.ui){
@@ -166,6 +166,7 @@ function setBeat(i){ beat=i;
   [...dots.children].forEach((d,j)=>d.classList.toggle("on",j<=i));
   try{snd.pause()}catch(e){}
   if(BEATS[i].aud){snd=new Audio(BEATS[i].aud);snd.play().catch(()=>{});} }
+const lookTarget = new THREE.Vector3(0,0,-3.05);
 const loop = () => {
   const now=performance.now();
   if(startT && !paused){
@@ -190,8 +191,14 @@ const loop = () => {
       if(vid.style.opacity!==vo.toFixed(2)) vid.style.opacity=vo.toFixed(2);
       window.__vid={beat:idx,src:vid.dataset.src||null,op:+vid.style.opacity,paused:vid.paused};
     }
-    camera.position.set(0,0,0);
-    camera.lookAt(0,0,-3.05);
+    const scr=!!BEATS[idx].scr;
+    const dolly=scr?0.24:0;                                          // slide in toward the monitor on the screen beat
+    camera.position.lerp(new THREE.Vector3(0.96*dolly, 0.88*dolly, -4.11*dolly), 0.10);                                      // B-mode beat: frame the monitor itself
+    const tx=scr?0.96:0, ty=scr?0.88:0, tz=scr?-4.11:-3.05;         // monitor centre from monitor.json corners
+    lookTarget.lerp(new THREE.Vector3(tx,ty,tz), 0.10);
+    camera.lookAt(lookTarget);
+    const fovT=scr?33:58;
+    if(Math.abs(camera.fov-fovT)>0.05){ camera.fov+=(fovT-camera.fov)*0.10; camera.updateProjectionMatrix(); }
     let oi=idx; while(oi>0 && !clouds[oi]) oi--;   // hold last ready plate while a slow plate streams in
     clouds.forEach((C,j)=>{
       if(!C) return;   // plate still loading; stay invisible this frame
@@ -202,7 +209,8 @@ const loop = () => {
       if(BEATS[j].scr) screenOp=o;
     });
     if(screenMesh && screenOp>0){
-      let p=Math.max(0,Math.min(1,(bt-3.5)/4.2)); p=p*p*(3-2*p);   // advance once from ~3.5s over ~4s, then rest in the nodule
+      const Tb=BEATS[idx].secs||8;                                  // beat length varies per language
+      let p=Math.max(0,Math.min(1,(bt-Tb*0.10)/(Tb*0.45))); p=p*p*(3-2*p);   // land in the nodule by ~55%, hold there
       drawBMode(bmodeCtx,512,384,p,true);
       bmodeTex.needsUpdate=true;
       screenMesh.material.opacity=screenOp*0.96; screenMesh.visible=true;
