@@ -56,5 +56,11 @@
    "aud": "i18n/ms/pov09.mp3",
    "secs": 12.9
   }
- ]
+ ],
+ "notice": "Imej dan video dijana AI",
+ "ui": {
+  "title": "Bagaimana ujian ini kelihatan dari mata anda",
+  "sound": "🔊 Hidupkan bunyi — suara doktor menerangkan setiap langkah.",
+  "start": "▶ Mula menonton"
+ }
 }

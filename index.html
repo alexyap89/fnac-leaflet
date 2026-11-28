@@ -361,7 +361,7 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
       var rm = function(){ m.style.aspectRatio = matchMedia('(max-width:520px)').matches ? '5/4' : '16/9'; };
       rm(); addEventListener('resize', rm);
       var f = document.createElement('iframe');
-      f.src = 'bakeoff/pov5/pov_v5.html?v=18&lang=' + encodeURIComponent((document.getElementById('langPick')||{}).value||'en');
+      f.src = 'bakeoff/pov5/pov_v5.html?v=19&lang=' + encodeURIComponent((document.getElementById('langPick')||{}).value||'en');
       f.allow = 'autoplay';
       f.title = 'See it from your chair: a first-person walk-through of the FNAC';
       f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
@@ -453,7 +453,7 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
     <span class="stepcount" id="stepCount" aria-live="polite" data-i18n="k18">1 / 9</span>
     <button class="navbtn" id="btnNext" type="button" data-i18n="k19">Next ▶</button>
     <button class="navbtn" id="btnSound" type="button" aria-pressed="false" data-i18n="k20">🔊 Sound on</button>
-    <a class="navbtn" id="btnPov" href="bakeoff/pov5/pov_v5.html?v=17" style="text-decoration:none">👀 Your eyes</a>
+    <a class="navbtn" id="btnPov" href="bakeoff/pov5/pov_v5.html?v=19" style="text-decoration:none">👀 Your eyes</a>
   </div>
 
     <div class="steps" id="steps" role="tablist" aria-label="Procedure steps"></div>
@@ -7526,7 +7526,7 @@ function buildThreeScene(THREE, root, bustGroup){
     try{ localStorage.setItem('fnac.lang',code); }catch(_){}
     /* keep the 3D walk-through in the same language: reload its iframe with ?lang= */
     try{ var pf=document.querySelector('#povMount iframe');
-      if(pf) pf.src='bakeoff/pov5/pov_v5.html?v=18&lang='+encodeURIComponent(code); }catch(_){}
+      if(pf) pf.src='bakeoff/pov5/pov_v5.html?v=19&lang='+encodeURIComponent(code); }catch(_){}
   }
   if(langPick) langPick.addEventListener('change',()=>{ applyLang(langPick.value); if(audioOn) playStepAudio(cur); else stopClip(); });
   /* English is the default every visit. The language is still remembered for the switcher, but

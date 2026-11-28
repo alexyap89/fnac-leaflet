@@ -24,12 +24,16 @@
  #pauseB{position:fixed;top:12px;right:14px;z-index:6;width:44px;height:44px;border:none;border-radius:12px;cursor:pointer;
    background:rgba(10,22,24,.45);color:#cfeee8;font-size:18px;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(3px)}
  body.started #pauseB{opacity:.55;pointer-events:auto}
+ #ainote{position:fixed;right:10px;bottom:8px;z-index:6;font:500 11px/1.3 system-ui;color:#dfe9ec;
+   opacity:.72;text-shadow:0 1px 2px rgba(0,0,0,.85);pointer-events:none;letter-spacing:.2px}
+ @media(max-width:520px){#ainote{font-size:10px;right:8px;bottom:6px}}
  .dot{cursor:pointer}
  #play h1{font-weight:600;font-size:clamp(20px,3.4vw,30px);max-width:80vw;text-align:center;margin:0}
  #play .sndhint{font-size:clamp(13px,1.9vw,17px);max-width:80vw;text-align:center;margin:4px 0 0;opacity:.92;line-height:1.4}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="dots"></div><div id="cap" style="opacity:0"></div>
+<div id="ainote">AI-generated images and videos</div>
 <div id="play"><h1>What the test looks like from your eyes</h1>
 <p class="sndhint">🔊 <b>Turn your sound on</b> — the doctor’s voice explains each step as it happens.</p>
 <div class="btn">&#9654; Start the walk-through</div></div>
@@ -47,6 +51,13 @@ if(LANG!=='en'){
   window.__langReady=false;
   fetch("i18n/"+LANG+".json?v=1").then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!j.beats) return;
+    if(j.notice){ const an=document.getElementById('ainote'); if(an) an.textContent=j.notice; }
+    if(j.ui){
+      const h1=document.querySelector('#play h1'), sh=document.querySelector('#play .sndhint'), bt=document.querySelector('#play .btn');
+      if(h1&&j.ui.title) h1.textContent=j.ui.title;
+      if(sh&&j.ui.sound) sh.textContent=j.ui.sound;
+      if(bt&&j.ui.start) bt.textContent=j.ui.start;
+    }
     const playing=!!startT && !paused;
     j.beats.forEach((b,i)=>{ const B2=BEATS[i]; if(!B2) return;
       B2.caption=b.caption; B2.short=b.short; B2.aud=b.aud;
