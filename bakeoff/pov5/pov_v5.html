@@ -26,11 +26,13 @@
  body.started #pauseB{opacity:.55;pointer-events:auto}
  .dot{cursor:pointer}
  #play h1{font-weight:600;font-size:clamp(20px,3.4vw,30px);max-width:80vw;text-align:center;margin:0}
+ #play .sndhint{font-size:clamp(13px,1.9vw,17px);max-width:80vw;text-align:center;margin:4px 0 0;opacity:.92;line-height:1.4}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="dots"></div><div id="cap" style="opacity:0"></div>
 <div id="play"><h1>What the test looks like from your eyes</h1>
-<div class="btn">&#9654; Start — sound on is best</div></div>
+<p class="sndhint">🔊 <b>Turn your sound on</b> — the doctor’s voice explains each step as it happens.</p>
+<div class="btn">&#9654; Start the walk-through</div></div>
 <button id="prevB" class="navb" aria-label="Previous scene">&#8249;</button>
 <button id="nextB" class="navb" aria-label="Next scene">&#8250;</button>
 <button id="pauseB" aria-label="Pause">&#10074;&#10074;</button>
@@ -39,6 +41,20 @@
 <script type="module">
 import * as THREE from "three";
 const BEATS = [{"src": "n_room.bin", "aud": "pov01.wav", "scr": false, "caption": "This is a normal procedure room, with the ultrasound machine you will see today. Have a look around while you wait for the doctor.", "short": "A normal procedure room with an ultrasound machine. Take a look around while you wait.", "secs": 10.2}, {"src": "b0.bin", "aud": "pov02.wav", "scr": false, "caption": "Lie back and get comfortable. The team does this every day.", "short": "Lie back and get comfortable.", "secs": 6.9}, {"src": "n_drape.bin", "aud": "pov03.wav", "scr": false, "caption": "The doctor cleans your neck and lays a soft blue cover over you, with a small opening where they work. It keeps everything clean.", "short": "A soft blue cover over you, with an opening where the doctor works.", "secs": 10.6}, {"src": "n_probe.bin", "aud": "pov04.wav", "scr": false, "caption": "The ultrasound probe is covered with a clear protective cover and glides over your neck. It feels cool and smooth.", "short": "The covered probe glides over your neck. Cool and smooth.", "secs": 9.4}, {"src": "n_lido.bin", "aud": "pov05.wav", "scr": false, "caption": "First, a small injection to numb the skin. It pinches for about a second. After that you should feel pressure rather than pain.", "short": "A small injection to numb the skin. It pinches for a second.", "secs": 11.9}, {"src": "n_needle.bin", "aud": "pov06.wav", "scr": false, "caption": "The fine needle sits just beside the probe, so the doctor sees it the whole time. It is the same type of needle used for blood tests. A few small samples are taken, each one lasting a few seconds, and you feel pressure and a moving feeling in your neck, with short rests in between.", "short": "A few quick samples, with a needle like the one used for blood tests. Pressure and movement, with short rests.", "secs": 20.7}, {"src": "b2.bin", "aud": "pov07.wav", "scr": true, "caption": "The doctor watches this screen the whole time, so the needle stays exactly where it should be.", "short": "The doctor watches this screen the whole time.", "secs": 7.7}, {"src": "n_press3.bin", "aud": "pov08.wav", "scr": false, "caption": "The doctor now cleans the spot and covers it with a small clear dressing, like a transparent waterproof film. There is nothing to stitch.", "short": "Cleaned and covered with a small clear dressing. Nothing to stitch.", "secs": 11.0}, {"src": "n_close.bin", "aud": "pov09.wav", "scr": false, "caption": "That is the end of it. The doctor tells you it is finished, and you can sit up. Ask anything before you leave.", "short": "All done. Sit up, and ask anything.", "secs": 10.7}];
+/* --- locale beats: ?lang=zh swaps captions + narration; 3D plates stay the same --- */
+const LANG=(new URLSearchParams(location.search).get('lang')||'en').toLowerCase();
+if(LANG!=='en'){
+  window.__langReady=false;
+  fetch("i18n/"+LANG+".json?v=1").then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.beats) return;
+    const playing=!!startT && !paused;
+    j.beats.forEach((b,i)=>{ const B2=BEATS[i]; if(!B2) return;
+      B2.caption=b.caption; B2.short=b.short; B2.aud=b.aud;
+      if(!playing) B2.secs=b.secs;      /* never shift a running clock */
+    });
+    window.__langReady=true;
+  }).catch(()=>{});
+}
 const renderer = new THREE.WebGLRenderer({canvas:document.getElementById("c"),antialias:true});
 renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene = new THREE.Scene();

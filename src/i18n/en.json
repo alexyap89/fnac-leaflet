@@ -99,7 +99,9 @@
     "k98": "Ultrasound probe",
     "k99": "Needle",
     "k20off": "🔇 Sound off",
-    "k101": "This guide is to help you prepare for your appointment. It does not replace the advice of your doctor. Your clinic may do small things a little differently; follow what your own care team tells you."
+    "k101": "This guide is to help you prepare for your appointment. It does not replace the advice of your doctor. Your clinic may do small things a little differently; follow what your own care team tells you.",
+    "k102": "The illustrations and animation on this page are AI-generated.",
+    "k103": "🔊 Turn your sound on — the voice explains each step"
   },
   "steps": {
     "step01": {

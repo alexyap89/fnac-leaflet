@@ -1,0 +1,60 @@
+{
+ "lang": "ms",
+ "voice": "ms-MY-YasminNeural",
+ "beats": [
+  {
+   "caption": "Ini bilik prosedur biasa, dengan mesin ultrabunyi yang akan anda lihat hari ini. Lihat-lihat sekeliling sementara menunggu doktor.",
+   "short": "Bilik prosedur biasa dengan mesin ultrabunyi. Lihat-lihat sekeliling.",
+   "aud": "i18n/ms/pov01.mp3",
+   "secs": 12.0
+  },
+  {
+   "caption": "Baring dan rasa selesa. Pasukan ini buat ini setiap hari.",
+   "short": "Baring dan rasa selesa.",
+   "aud": "i18n/ms/pov02.mp3",
+   "secs": 7.8
+  },
+  {
+   "caption": "Doktor membersihkan leher anda dan meletakkan kain biru lembut di atas anda, dengan bukaan kecil di tempat kerja. Ini memastikan semuanya bersih.",
+   "short": "Kain biru lembut di atas anda, dengan bukaan kecil.",
+   "aud": "i18n/ms/pov03.mp3",
+   "secs": 13.0
+  },
+  {
+   "caption": "Probe ultrabunyi disarung dengan penutup pelindung lutsinar dan meluncur di leher anda. Rasanya sejuk dan licin.",
+   "short": "Probe bersarung meluncur di leher. Sejuk dan licin.",
+   "aud": "i18n/ms/pov04.mp3",
+   "secs": 10.4
+  },
+  {
+   "caption": "Pertama, suntikan kecil untuk mati rasa kulit. Ia mencubit kira-kira satu saat. Selepas itu anda hanya akan rasa tekanan, bukan sakit.",
+   "short": "Suntikan kecil untuk mati rasa kulit. Mencubit sekejap.",
+   "aud": "i18n/ms/pov05.mp3",
+   "secs": 14.5
+  },
+  {
+   "caption": "Jarum halus berada betul-betul di sebelah probe, jadi doktor nampak ia sepanjang masa. Ini jenis jarum yang sama digunakan untuk ujian darah. Beberapa sampel kecil diambil, setiap satu beberapa saat, dan anda rasa tekanan serta pergerakan di leher, dengan rehat pendek di antaranya.",
+   "short": "Beberapa sampel pantas, jarum seperti untuk ujian darah. Tekanan dan pergerakan, dengan rehat.",
+   "aud": "i18n/ms/pov06.mp3",
+   "secs": 23.4
+  },
+  {
+   "caption": "Doktor memerhati skrin ini sepanjang masa, jadi jarum kekal tepat di tempatnya.",
+   "short": "Doktor memerhati skrin ini sepanjang masa.",
+   "aud": "i18n/ms/pov07.mp3",
+   "secs": 8.0
+  },
+  {
+   "caption": "Sekarang doktor membersihkan tempat itu dan menutupnya dengan pembalut lutsinar kecil, seperti filem kalis air. Tiada jahitan.",
+   "short": "Dibersihkan dan ditutup pembalut lutsinar. Tiada jahitan.",
+   "aud": "i18n/ms/pov08.mp3",
+   "secs": 12.0
+  },
+  {
+   "caption": "Itulah penghujungnya. Doktor memberitahu anda ia sudah selesai, dan anda boleh duduk. Tanya apa-apa sebelum anda pergi.",
+   "short": "Selesai. Duduk, dan tanya apa-apa.",
+   "aud": "i18n/ms/pov09.mp3",
+   "secs": 12.9
+  }
+ ]
+}

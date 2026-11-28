@@ -188,6 +188,9 @@
     refreshCtlButtons();
     if(langPick) langPick.value=code;
     try{ localStorage.setItem('fnac.lang',code); }catch(_){}
+    /* keep the 3D walk-through in the same language: reload its iframe with ?lang= */
+    try{ var pf=document.querySelector('#povMount iframe');
+      if(pf) pf.src='bakeoff/pov5/pov_v5.html?v=18&lang='+encodeURIComponent(code); }catch(_){}
   }
   if(langPick) langPick.addEventListener('change',()=>{ applyLang(langPick.value); if(audioOn) playStepAudio(cur); else stopClip(); });
   /* English is the default every visit. The language is still remembered for the switcher, but
