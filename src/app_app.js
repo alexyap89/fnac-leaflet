@@ -275,13 +275,11 @@
     }
     let a=null;
     try{
-      const entry=(typeof AUDIO!=='undefined')?AUDIO[String(i+1)]:undefined;
+      const urls=(typeof AUDIO!=='undefined'&&AUDIO.urls)?AUDIO.urls:null;
+      const entry=urls?urls[String(i+1)]:null;
       if(entry){
-        const mime=(typeof AUDIO!=='undefined'&&AUDIO.mime)?AUDIO.mime:'audio/mpeg';
-        const bin=atob(entry.b64); const n=bin.length;
-        const arr=new Uint8Array(n);
-        for(let j=0;j<n;j++) arr[j]=bin.charCodeAt(j);
-        a=new Audio(); a.src=URL.createObjectURL(new Blob([arr],{type:mime}));
+        a=new Audio(); a.src=entry;              /* a real file, fetched on first play */
+        a.preload='none';
         a.addEventListener('ended',clipEnd);
         clipCache[key]=a;
       }
@@ -291,7 +289,7 @@
 
   function stepHasAudio(i){
     if(localeSrc(document.documentElement.lang||'en',i)) return true;
-    return typeof AUDIO!=='undefined' && !!AUDIO[String(i+1)];
+    return !!(typeof AUDIO!=='undefined' && AUDIO.urls && AUDIO.urls[String(i+1)]);
   }
 
   function playStepAudio(i){
@@ -411,8 +409,9 @@
         .catch(e=>{ console.warn('[bust] GLTFLoader parse failed; clay bust stands', e); })
     : Promise.resolve();
 
-  function startScene(){
-  const T = buildThreeScene(THREE, parseGLB(glbBuffer()), BUST_GROUP);
+  async function startScene(){
+  const glbBytes = GLB_B64 ? glbBuffer() : await glbLoad('model/fnac_scene_v12.glb');
+  const T = buildThreeScene(THREE, parseGLB(glbBytes), BUST_GROUP);
   const scene=T.scene, body=T.body, P=T.parts;
   const {NODULE_WORLD, ENTRY, AXIS, NEEDLE_HOME} = T.anchors;
 
@@ -911,5 +910,5 @@
     setTimeout(adopt, 1200);
   }
   }
-  bustDone.then(startScene);
+  bustDone.then(startScene).catch(e=>console.warn('[scene] model load failed', e));
 })();

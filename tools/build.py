@@ -42,11 +42,15 @@ def read(name):
 
 
 def glb_literal(path):
+    """Ship the GLB as a file beside the page and fetch it on demand.
+
+    Inlining cost 1.57 MB of base64 in the first paint (a 1.18 MB model) while
+    the 3D stage only matters once the patient scrolls to it. Keep the literal
+    empty; app_glb.glbLoad() fetches `model/<name>.glb`."""
     with open(os.path.join(ROOT, path), "rb") as fh:
-        data = fh.read()
-    if data[:4] != b"glTF":
-        raise SystemExit(f"{path}: not a GLB (magic {data[:4]!r})")
-    return b"const GLB_B64='" + base64.b64encode(data) + b"';"
+        if fh.read(4) != b"glTF":
+            raise SystemExit(f"{path}: not a GLB")
+    return b"const GLB_B64='';"
 
 
 def audio_literal(manifest):
@@ -69,13 +73,12 @@ def audio_literal(manifest):
             print(f"  skipping {os.path.relpath(path, ROOT)}: empty")
             continue
         total += len(data)
-        entries.append(" %d:{b64:'%s'}" % (int(m.group(1)),
-                                          base64.b64encode(data).decode()))
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        entries.append(" '%d':'%s'" % (int(m.group(1)), rel))
     if not entries:
         return b"", 0
-    body = (b"const AUDIO={mime:'audio/mpeg',bytes:" + str(total).encode()
-            + b",\n" + ",\n".join(entries).encode() + b"};\n")
-    return body, total
+    body = (b"const AUDIO={mime:'audio/mpeg',urls:{" + ",\n".join(entries).encode() + b"}};\n")
+    return body, 0
 
 
 def locale_audio_literal(manifest):

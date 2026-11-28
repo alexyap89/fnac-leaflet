@@ -29,6 +29,19 @@ const GLB_B64='';
 /* Photoreal patient bust (image-to-3D). Empty string ships the clay bust. */
 const GLB_BUST_B64='';
 
+/* The build ships the model as a file; fetch it once, lazily. */
+let __glbBuf=null, __glbPromise=null;
+async function glbLoad(url){
+  if(__glbBuf) return __glbBuf;
+  if(!__glbPromise){
+    __glbPromise = fetch(url, {cache:'force-cache'}).then(r=>{
+      if(!r.ok) throw new Error('GLB '+r.status);
+      return r.arrayBuffer();
+    }).then(buf=>{ __glbBuf=buf; return buf; }).catch(e=>{ __glbPromise=null; throw e; });
+  }
+  return __glbPromise;
+}
+
 function glbBuffer(){
   const bin=atob(GLB_B64), n=bin.length, out=new Uint8Array(n);
   for(let i=0;i<n;i++) out[i]=bin.charCodeAt(i);
