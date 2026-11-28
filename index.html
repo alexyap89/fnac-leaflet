@@ -18,6 +18,10 @@
     display:flex;align-items:center;justify-content:center;padding:24px 18px}
   main{width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:20px;
     box-shadow:0 18px 44px rgba(13,43,51,.08);padding:34px 28px 22px}
+
+  .prime{display:flex;align-items:center;gap:10px;font:800 15px/1 ui-sans-serif,system-ui;
+    letter-spacing:.34em;color:var(--brand-dark);text-transform:uppercase}
+  .prime:after{content:"";flex:1;height:1px;background:var(--line)}
   .kicker{font:600 12px/1 ui-sans-serif,system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
   h1{margin:14px 0 4px;font-size:clamp(26px,6.4vw,36px);line-height:1.15;letter-spacing:-.01em}
   .sub{margin:0 0 6px;color:var(--muted);font-size:clamp(14px,3.8vw,16px)}
@@ -38,6 +42,7 @@
 </head>
 <body>
 <main>
+  <div class="prime">Prime</div>
   <div class="kicker">Thyroid FNAC · Patient Guide</div>
   <h1>Fine needle aspiration of the thyroid</h1>
   <p class="sub">What happens, what you will feel, and what comes after.<span class="sep">·</span>Choose your language.</p>
@@ -54,6 +59,7 @@
   <div class="foot">
     <p>You can change the language at any time inside the guide.</p>
     <p>The illustrations, narration and walk-through are AI-generated.</p>
+    <p style="margin-top:8px;letter-spacing:.06em">PRIME · Patient education</p>
   </div>
 </main>
 </body>

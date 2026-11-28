@@ -297,7 +297,13 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
 }
 
 /* sound-on badge over the tour poster */
-.sndbadge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(11,20,22,.82);
-  color:#ffe9a8;font:600 13px/1.3 system-ui;padding:8px 14px;border-radius:999px;max-width:92%;
+.sndbadge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(11,20,22,.82);
+  color:#ffe9a8;font:600 13px/1.25 system-ui;padding:7px 12px;border-radius:999px;width:max-content;max-width:94%;
   text-align:center;pointer-events:none}
-@media(max-width:520px){.sndbadge{font-size:12px;padding:7px 11px}}
+@media(max-width:520px){.sndbadge{font-size:11.5px;padding:6px 10px;bottom:8px;max-width:96%;width:max-content}}
+
+/* PRIME wordmark tag in the guide header */
+.prime-tag{display:inline-block;font:800 .74em/1 ui-sans-serif,system-ui;letter-spacing:.22em;
+  color:inherit;opacity:.72;margin-right:10px;vertical-align:middle;text-transform:uppercase;
+  padding-right:10px;border-right:1px solid currentColor}
+@media(max-width:520px){.prime-tag{font-size:.7em;margin-right:7px;padding-right:7px}}

@@ -307,17 +307,23 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
 }
 
 /* sound-on badge over the tour poster */
-.sndbadge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(11,20,22,.82);
-  color:#ffe9a8;font:600 13px/1.3 system-ui;padding:8px 14px;border-radius:999px;max-width:92%;
+.sndbadge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(11,20,22,.82);
+  color:#ffe9a8;font:600 13px/1.25 system-ui;padding:7px 12px;border-radius:999px;width:max-content;max-width:94%;
   text-align:center;pointer-events:none}
-@media(max-width:520px){.sndbadge{font-size:12px;padding:7px 11px}}
+@media(max-width:520px){.sndbadge{font-size:11.5px;padding:6px 10px;bottom:8px;max-width:96%;width:max-content}}
+
+/* PRIME wordmark tag in the guide header */
+.prime-tag{display:inline-block;font:800 .74em/1 ui-sans-serif,system-ui;letter-spacing:.22em;
+  color:inherit;opacity:.72;margin-right:10px;vertical-align:middle;text-transform:uppercase;
+  padding-right:10px;border-right:1px solid currentColor}
+@media(max-width:520px){.prime-tag{font-size:.7em;margin-right:7px;padding-right:7px}}
 </style>
 </head>
 <body>
 
 <div class="bar">
   <div class="inner">
-    <div class="brand" data-i18n="k65">Thyroid FNAC · Patient Guide</div>
+    <div class="brand"><span class="prime-tag">PRIME</span><span data-i18n="k65">Thyroid FNAC · Patient Guide</span></div>
     <div class="ctrls">
       <label class="langpick"><select id="langPick" aria-label="Language">
         <option value="en">English</option>
@@ -347,11 +353,11 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
   <p data-i18n="k15">Watch the whole test from the patient's chair. Press Start, then step
     through each moment with the arrows.</p>
 
-    <div id="povMount" style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #d7dee6;background:#eef3f7;aspect-ratio:16/9">
+    <div id="povMount" style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #d7dee6;background:#eef3f7">
       <img src="images/scene_room.jpg" alt="The ultrasound procedure room" width="1024" height="768"
         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
       <button id="povGo" type="button"
-        style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 17px/1 system-ui;color:#fff;background:#16607f;border:0;border-radius:999px;padding:15px 28px;cursor:pointer">&#9654; Start the walk-through</button>
+        style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 clamp(14px,4vw,17px)/1 system-ui;color:#fff;background:#16607f;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;white-space:nowrap">&#9654; Start the walk-through</button>
       <div class="sndbadge" data-i18n="k103">🔊 Turn your sound on — the voice explains each step</div>
     </div>
     <p class="loadnote" data-i18n="k104">The walk-through may take a few seconds to load the first time.</p>
@@ -606,7 +612,7 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
   <footer class="foot">
     <p data-i18n="k101">This guide is to help you prepare for your appointment. It does not replace the advice of your doctor. Your clinic may do small things a little differently; follow what your own care team tells you.</p>
     <p class="foot-ver" data-i18n="k102">The illustrations and animation on this page are AI-generated.</p>
-    <p class="foot-ver">Patient guide · v2026.11</p>
+    <p class="foot-ver">PRIME · Patient guide · v2026.11</p>
   </footer>
 </div>
 
