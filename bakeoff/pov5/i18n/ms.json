@@ -61,6 +61,7 @@
  "ui": {
   "title": "Bagaimana ujian ini kelihatan dari mata anda",
   "sound": "🔊 Hidupkan bunyi — suara doktor menerangkan setiap langkah.",
-  "start": "▶ Mula menonton"
+  "start": "▶ Mula menonton",
+  "load": "Muat pertama mungkin mengambil beberapa saat."
  }
 }
