@@ -188,14 +188,36 @@
     refreshCtlButtons();
     if(langPick) langPick.value=code;
     try{ localStorage.setItem('fnac.lang',code); }catch(_){}
+    try{ if(typeof buildToc==='function') buildToc(); }catch(_){}
     /* keep the 3D walk-through in the same language: reload its iframe with ?lang= */
     try{ var pf=document.querySelector('#povMount iframe');
       if(pf) pf.src='bakeoff/pov5/pov_v5.html?v=25&lang='+encodeURIComponent(code); }catch(_){}
   }
   if(langPick) langPick.addEventListener('change',()=>{ applyLang(langPick.value); if(audioOn) playStepAudio(cur); else stopClip(); });
+  /* jump-to chips, built from the page's own <h2>s so they follow every language */
+  function buildToc(){
+    const row=document.getElementById('tocrow'); if(!row) return;
+    row.innerHTML='';
+    document.querySelectorAll('section > h2').forEach(h=>{
+      const sec=h.closest('section'); if(!sec) return;
+      const label=(h.textContent||'').replace(/^\s*\d+\s*/,'').trim();
+      if(!label) return;
+      const b=document.createElement('button');
+      b.type='button'; b.className='tocchip'; b.textContent=label;
+      b.addEventListener('click',()=>{
+        const bar=document.querySelector('.bar');
+        const off=(bar?bar.offsetHeight:0)+10;
+        scrollTo({top:sec.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});
+      });
+      row.appendChild(b);
+    });
+  }
+  window.__buildToc=buildToc;
+
   /* the splash hands us ?lang= — open the guide already in that language */
   try{ var ql=new URLSearchParams(location.search).get('lang');
        if(ql && ql!==lang){ if(langPick) langPick.value=ql; applyLang(ql); } }catch(_){}
+  try{ if(typeof buildToc==='function') buildToc(); }catch(_){}   // chips for the default (English) boot
   /* English is the default every visit. The language is still remembered for the switcher, but
      a returning patient should land on the language of the printed sheet, not the last pick. */
 

@@ -308,3 +308,23 @@ figure.scene figcaption{font-size:.85rem;opacity:.7;margin-top:6px}
   color:inherit;opacity:.72;margin-right:10px;vertical-align:middle;text-transform:uppercase;
   padding-right:10px;border-right:1px solid currentColor}
 @media(max-width:520px){.prime-tag{font-size:.7em;margin-right:7px;padding-right:7px}}
+
+/* AI-media note, repeated near the top where it is actually read */
+.ainote-top{margin:14px 0 0;font-size:calc(var(--fs)*.76);color:var(--ink3);line-height:1.5}
+.ainote-top span[aria-hidden]{color:var(--accent2)}
+
+/* jump-to row: horizontal chips built from the page's own headings */
+.toc{margin:18px 0 0;border-top:1px solid var(--line);padding-top:14px;position:relative}
+.toc:after{content:"";position:absolute;right:0;bottom:6px;width:44px;height:52px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,15,23,0),var(--bg) 78%)}
+.tocrow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  padding-bottom:6px;scrollbar-width:thin}
+.tocrow::-webkit-scrollbar{height:6px}
+.tocchip{flex:0 0 auto;scroll-snap-align:start;min-height:44px;display:inline-flex;align-items:center;
+  padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card2);
+  color:var(--ink2);font-size:calc(var(--fs)*.8);white-space:nowrap;cursor:pointer;font-family:inherit}
+.tocchip:hover,.tocchip:focus-visible{border-color:var(--accent2);color:var(--ink);outline:none}
+@media (max-width:520px){.tocchip{font-size:calc(var(--fs)*.78);padding:11px 14px}}
+
+.toclabel{margin:0 0 9px;font:700 calc(var(--fs)*.68)/1 ui-sans-serif,system-ui;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink2)}
