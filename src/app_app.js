@@ -193,6 +193,9 @@
       if(pf) pf.src='bakeoff/pov5/pov_v5.html?v=22&lang='+encodeURIComponent(code); }catch(_){}
   }
   if(langPick) langPick.addEventListener('change',()=>{ applyLang(langPick.value); if(audioOn) playStepAudio(cur); else stopClip(); });
+  /* the splash hands us ?lang= — open the guide already in that language */
+  try{ var ql=new URLSearchParams(location.search).get('lang');
+       if(ql && ql!==lang){ if(langPick) langPick.value=ql; applyLang(ql); } }catch(_){}
   /* English is the default every visit. The language is still remembered for the switcher, but
      a returning patient should land on the language of the printed sheet, not the last pick. */
 

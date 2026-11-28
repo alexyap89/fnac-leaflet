@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Assemble index.html from src/ fragments, inlining the model and the audio.
+"""Assemble guide.html from src/ fragments, inlining the model and the audio.
 
-    python3 tools/build.py            rebuild index.html
+    python3 tools/build.py            rebuild guide.html + copy src/splash.html -> index.html
     python3 tools/build.py --check    rebuild and diff against the current file
     python3 tools/build.py --out P    write to P instead of index.html
 
@@ -186,7 +186,7 @@ def strip_injected(data):
 def main():
     manifest = json.load(open(os.path.join(SRC, "manifest.json")))
     check = "--check" in sys.argv
-    target = os.path.join(ROOT, "index.html")
+    target = os.path.join(ROOT, "guide.html")
 
     if "--out" in sys.argv:
         target = sys.argv[sys.argv.index("--out") + 1]
@@ -222,8 +222,15 @@ def main():
     out, audio_bytes = assemble(manifest)
     with open(target, "wb") as fh:
         fh.write(out)
-    print(f"wrote index.html  {len(out)} bytes  (audio inlined "
+    print(f"wrote {os.path.basename(target)}  {len(out)} bytes  (audio inlined "
           f"{audio_bytes / 1e6:.2f} MB, model {manifest['model']})")
+    # front door: lightweight language splash served as index.html
+    splash_src = os.path.join(SRC, "splash.html")
+    if os.path.exists(splash_src):
+        import shutil
+        dst = os.path.join(ROOT, "index.html")
+        shutil.copyfile(splash_src, dst)
+        print(f"wrote index.html (splash) {os.path.getsize(dst)} bytes")
     return 0
 
 
