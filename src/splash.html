@@ -3,53 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Thyroid FNAC · Patient Guide</title>
+<title>PRIME FNAC · Patient guide</title>
 <meta name="description" content="A patient guide to thyroid fine needle aspiration (FNAC): what happens, what you will feel, and what comes after. Choose your language.">
-<meta name="theme-color" content="#0f7a8c">
+<meta name="theme-color" content="#0a0f17">
 <style>
-  :root{ --ink:#0d2b33; --muted:#5a7178; --line:#d9e5e8; --brand:#0f7a8c; --brand-dark:#0a5b69; --bg:#f6fafb; }
+  /* same tokens as the guide (src/style.css) so the two pages read as one product */
+  :root{
+    --bg:#0a0f17; --bg2:#101822; --card:#151f2e; --card2:#1c2839;
+    --ink:#f2f5fa; --ink2:#bac8dd; --ink3:#8499b5;
+    --accent:#d4a853; --accent2:#5eb8c9; --line:rgba(140,170,210,.12);
+    --shadow-l:0 18px 44px rgba(0,0,0,.48),0 6px 16px rgba(0,0,0,.32);
+    --radius:18px;
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
+  html,body{margin:0;min-height:100%}
   body{background:
-      radial-gradient(1200px 600px at 15% -10%, #e9f6f8 0%, rgba(233,246,248,0) 60%),
-      radial-gradient(900px 500px at 100% 0%, #eaf3f6 0%, rgba(234,243,246,0) 55%),
+      radial-gradient(1100px 520px at 12% -12%, #14202f 0%, rgba(20,32,47,0) 62%),
+      radial-gradient(900px 460px at 100% 4%, #12202b 0%, rgba(18,32,43,0) 58%),
       var(--bg);
-    color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:24px 18px}
-  main{width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:20px;
-    box-shadow:0 18px 44px rgba(13,43,51,.08);padding:34px 28px 22px}
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    display:flex;align-items:center;justify-content:center;padding:26px 18px;font-variant-numeric:tabular-nums}
+  main{width:100%;max-width:620px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow-l);padding:32px 26px 20px}
 
-  .prime{display:flex;align-items:center;gap:10px;font:800 15px/1 ui-sans-serif,system-ui;
-    letter-spacing:.34em;color:var(--brand-dark);text-transform:uppercase}
-  .prime:after{content:"";flex:1;height:1px;background:var(--line)}
-  .kicker{font:600 12px/1 ui-sans-serif,system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-  h1{margin:14px 0 4px;font-size:clamp(26px,6.4vw,36px);line-height:1.15;letter-spacing:-.01em}
-  .sub{margin:0 0 6px;color:var(--muted);font-size:clamp(14px,3.8vw,16px)}
-  .sub .sep{opacity:.45;padding:0 6px}
-  .langs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  /* brand lockup — same treatment as .prime-tag in the guide header */
+  .prime{display:flex;align-items:center;gap:12px;font:800 14px/1 ui-sans-serif,system-ui;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:.92}
+  .prime:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,168,83,.75),rgba(212,168,83,0))}
+  .kicker{margin:9px 0 0;font:700 11px/1 ui-sans-serif,system-ui;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+
+  h1{margin:18px 0 6px;font-size:clamp(25px,6.2vw,34px);line-height:1.16;letter-spacing:-.01em;color:var(--ink)}
+  .sub{margin:0;color:var(--ink2);font-size:clamp(14px,3.7vw,16px)}
+  .sub .sep{opacity:.4;padding:0 7px}
+
+  .langs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px}
   .langs a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
-    border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:#fbfdfe;
-    transition:border-color .15s,background .15s,transform .06s}
-  .langs a:hover,.langs a:focus-visible{border-color:var(--brand);background:#f2fbfd;outline:none}
+    border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:var(--bg2);
+    transition:border-color .18s,background .18s,transform .06s}
+  .langs a:hover,.langs a:focus-visible{border-color:var(--accent2);background:var(--card2);outline:none;
+    box-shadow:0 0 0 1px rgba(94,184,201,.25)}
   .langs a:active{transform:scale(.995)}
-  .native{font-weight:650;font-size:18px;min-width:7.6em}
-  .en{color:var(--muted);font-size:14px;margin-left:auto;text-align:right}
-  .arrow{color:var(--brand);font-weight:700}
-  .foot{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
+  .native{font-weight:650;font-size:18px;min-width:7.4em;color:var(--ink)}
+  .en{color:var(--ink2);font-size:14px;margin-left:auto;text-align:right;opacity:.9}
+  .arrow{color:var(--accent2);font-weight:700}
+
+  .foot{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px;line-height:1.6}
   .foot p{margin:0 0 6px}
-  @media (max-width:420px){ main{padding:26px 18px 18px} .native{font-size:17px;min-width:6.6em} .en{font-size:12.5px} }
+  .foot .b{color:var(--ink2);letter-spacing:.06em}
+  @media (max-width:420px){main{padding:24px 17px 16px}.native{font-size:17px;min-width:6.4em}.en{font-size:12.5px}}
 </style>
 </head>
 <body>
 <main>
   <div class="prime">Prime FNAC</div>
-  <div class="kicker">Patient guide</div>
+  <p class="kicker">Patient guide</p>
+
   <h1>Fine needle aspiration of the thyroid</h1>
   <p class="sub">What happens, what you will feel, and what comes after.<span class="sep">·</span>Choose your language.</p>
 
   <ul class="langs">
     <li><a href="guide.html?lang=en"><span class="native">English</span><span class="en">English</span><span class="arrow">›</span></a></li>
-    <li><a href="guide.html?lang=zh"><span class="native">中文</span><span class="en">Chinese</span><span class="arrow">›</span></a></li>
+    <li><a href="guide.html?lang=zh"><span class="native">中文</span><span class="en">Mandarin</span><span class="arrow">›</span></a></li>
     <li><a href="guide.html?lang=yue"><span class="native">粤语</span><span class="en">Cantonese</span><span class="arrow">›</span></a></li>
     <li><a href="guide.html?lang=nan"><span class="native">闽南语</span><span class="en">Hokkien</span><span class="arrow">›</span></a></li>
     <li><a href="guide.html?lang=ms"><span class="native">Bahasa Melayu</span><span class="en">Malay</span><span class="arrow">›</span></a></li>
@@ -59,7 +76,7 @@
   <div class="foot">
     <p>You can change the language at any time inside the guide.</p>
     <p>The illustrations, narration and walk-through are AI-generated.</p>
-    <p style="margin-top:8px;letter-spacing:.06em">PRIME · Patient education</p>
+    <p class="b">PRIME · Patient education</p>
   </div>
 </main>
 </body>
